@@ -1,0 +1,73 @@
+{
+  "profiles": {
+    "default": {
+      "description": "Default Audiveris processing profile for Brazilian sheet music",
+      "parameters": {
+        "input_language": "por",
+        "output_format": "musicxml",
+        "quality_level": "high",
+        "staff_detection": "auto",
+        "note_recognition": "precise"
+      },
+      "audiveris_options": [
+        "-export",
+        "-option", "org.audiveris.omr.sheet.Sheet.defaultStaffSize=20"
+      ]
+    },
+    "handwritten": {
+      "description": "Optimized for handwritten Brazilian sheet music",
+      "parameters": {
+        "input_language": "por",
+        "output_format": "musicxml",
+        "quality_level": "highest",
+        "staff_detection": "sensitive",
+        "note_recognition": "careful"
+      },
+      "audiveris_options": [
+        "-export",
+        "-option", "org.audiveris.omr.sheet.Sheet.defaultStaffSize=18",
+        "-option", "org.audiveris.omr.glyph.Glyph.minWeight=10"
+      ]
+    },
+    "printed": {
+      "description": "Optimized for printed Brazilian sheet music",
+      "parameters": {
+        "input_language": "por",
+        "output_format": "musicxml",
+        "quality_level": "high",
+        "staff_detection": "standard",
+        "note_recognition": "fast"
+      },
+      "audiveris_options": [
+        "-export",
+        "-option", "org.audiveris.omr.sheet.Sheet.defaultStaffSize=22"
+      ]
+    },
+    "low_quality": {
+      "description": "For low quality scans with artifacts",
+      "parameters": {
+        "input_language": "por",
+        "output_format": "musicxml",
+        "quality_level": "maximum",
+        "staff_detection": "aggressive",
+        "note_recognition": "conservative"
+      },
+      "audiveris_options": [
+        "-export",
+        "-option", "org.audiveris.omr.sheet.Sheet.defaultStaffSize=16",
+        "-option", "org.audiveris.omr.glyph.Glyph.minWeight=8",
+        "-option", "org.audiveris.omr.ui.Colors.coloredOutput=false"
+      ]
+    }
+  },
+  "auto_selection_rules": {
+    "text_density_threshold": 0.3,
+    "image_quality_threshold": 0.7,
+    "staff_line_clarity_threshold": 0.8
+  },
+  "fallback_strategy": [
+    "default",
+    "handwritten", 
+    "low_quality"
+  ]
+}

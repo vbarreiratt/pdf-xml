@@ -1,0 +1,103 @@
+{
+  "vector": {
+    "description": "High-quality vector PDFs (MuseScore, Sibelius export)",
+    "quality": "high",
+    "timeout": 180,
+    "options": ["-quality", "high", "-dpi", "300"],
+    "characteristics": {
+      "source": "Music notation software (MuseScore, Sibelius, Finale)",
+      "text_elements": "High",
+      "image_elements": "Low",
+      "resolution": "Vector",
+      "accuracy_expected": "85-95%"
+    },
+    "audiveris_settings": {
+      "image_filter": false,
+      "noise_reduction": false,
+      "staff_detection": "precise",
+      "note_head_detection": "high_sensitivity"
+    }
+  },
+  
+  "raster": {
+    "description": "Scanned/raster PDFs (traditional sheet music scans)",
+    "quality": "medium",
+    "timeout": 300,
+    "options": ["-quality", "medium", "-noise-filter", "true", "-dpi", "600"],
+    "characteristics": {
+      "source": "Scanned physical sheet music",
+      "text_elements": "Low",
+      "image_elements": "High", 
+      "resolution": "Raster/Bitmap",
+      "accuracy_expected": "60-80%"
+    },
+    "audiveris_settings": {
+      "image_filter": true,
+      "noise_reduction": true,
+      "staff_detection": "robust",
+      "note_head_detection": "medium_sensitivity",
+      "skew_correction": true
+    }
+  },
+  
+  "hybrid": {
+    "description": "Mixed vector/raster content",
+    "quality": "medium",
+    "timeout": 240,
+    "options": ["-quality", "medium", "-adaptive", "true"],
+    "characteristics": {
+      "source": "Mixed content (vector text + raster music)",
+      "text_elements": "Medium",
+      "image_elements": "Medium",
+      "resolution": "Mixed",
+      "accuracy_expected": "70-85%"
+    },
+    "audiveris_settings": {
+      "image_filter": true,
+      "noise_reduction": false,
+      "staff_detection": "adaptive",
+      "note_head_detection": "medium_sensitivity"
+    }
+  },
+  
+  "default": {
+    "description": "Default fallback profile for unknown PDF types",
+    "quality": "medium",
+    "timeout": 240,
+    "options": ["-quality", "medium"],
+    "characteristics": {
+      "source": "Unknown/mixed source",
+      "text_elements": "Unknown",
+      "image_elements": "Unknown",
+      "resolution": "Unknown",
+      "accuracy_expected": "50-75%"
+    },
+    "audiveris_settings": {
+      "image_filter": false,
+      "noise_reduction": false,
+      "staff_detection": "standard",
+      "note_head_detection": "medium_sensitivity"
+    }
+  },
+  
+  "brazilian_songbook": {
+    "description": "Brazilian songbook format (common in Brazil)",
+    "quality": "medium", 
+    "timeout": 200,
+    "options": ["-quality", "medium", "-chord-symbols", "true"],
+    "characteristics": {
+      "source": "Brazilian music publishers (Vitale, Irmãos Vitale, etc.)",
+      "text_elements": "High (lyrics, chord symbols)",
+      "image_elements": "Medium",
+      "resolution": "Mixed",
+      "accuracy_expected": "70-85%",
+      "special_features": ["chord_symbols", "lyrics", "portuguese_text"]
+    },
+    "audiveris_settings": {
+      "chord_symbol_detection": true,
+      "lyric_detection": true,
+      "language_hints": ["pt", "portuguese"],
+      "staff_detection": "standard"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+# Maestro Pipeline - PDF to MusicXML Converter
+# Dependências essenciais para funcionamento
+
+# APIs e Integração
+boto3>=1.34.0          # AWS S3
+google-generativeai>=0.7.0   # Google Gemini
+gspread>=6.1.0         # Google Sheets
+google-auth>=2.23.0
+python-dotenv>=1.0.0   # Configurações .env
+
+# Processamento de PDF
+PyMuPDF>=1.24.0        # Manipulação PDF
+Pillow>=10.4.0         # Processamento imagem
+opencv-python>=4.10.0  # Visão computacional
+
+# Processamento Musical
+music21>=9.1.0         # Análise MusicXML
+
+# Utilitários
+tqdm>=4.66.0          # Barras de progresso
+requests>=2.32.0      # HTTP requests
+psutil>=6.0.0         # Monitoramento sistema
+
+# Análise de dados (opcional)
+pandas>=2.2.0         # Análise de dados
+numpy>=1.26.0         # Computação numérica
+
+# Desenvolvimento e testes
+pytest>=8.2.0         # Testes
+black>=24.4.0          # Formatação código

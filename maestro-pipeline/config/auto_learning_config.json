@@ -1,0 +1,16 @@
+{
+  "auto_learning_enabled": true,
+  "min_files_for_retraining": 50,
+  "auto_retrain_threshold": 60,
+  "neural_networks_enabled": true,
+  "continuous_learning_mode": "hybrid",
+  "last_training_timestamp": null,
+  "training_frequency_hours": 24,
+  "feature_extraction_method": "comprehensive",
+  "ml_models_enabled": [
+    "random_forest",
+    "gradient_boosting",
+    "neural_network"
+  ],
+  "performance_monitoring": true
+}
